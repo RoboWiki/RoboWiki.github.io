@@ -65,6 +65,14 @@ const FACTS: Record<string, PartFact[]> = {
     { label: '控制频率', unit: ' kHz', keys: ['ctrl_khz'] },
     { label: '通信', keys: ['comm', 'iface'] },
   ],
+  motor_bldc: [
+    { label: 'KV', keys: ['kv'] },
+    { label: '支持电芯', keys: ['voltage_cells'] },
+    { label: '最大拉力', unit: ' g', keys: ['max_thrust_g'] },
+    { label: '最大功率', unit: ' W', keys: ['power_w'] },
+    { label: '重量', unit: ' g', keys: ['weight_g'] },
+    { label: '力效', unit: ' g/W', keys: ['efficiency_g_per_w'] },
+  ],
   motor_driver: [
     { label: 'MCU', keys: ['mcu'] },
     { label: 'FOC 轴数', keys: ['foc_axes'] },
