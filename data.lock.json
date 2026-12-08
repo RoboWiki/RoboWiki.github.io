@@ -1,17 +1,17 @@
 {
- "data_version": "data-v2026.11.12.5",
- "schema_version": "1.1.0",
+ "data_version": "data-v2026.12.8",
+ "schema_version": "1.2.0",
  "source_repo": "RoboWiki/RoboWiki",
- "release_asset": "robowiki-data-v2026.11.12.5.tar.gz",
- "sha256": "4cd9955cc579eaf7e1f5862b052cf0b61f754fba2a8d83a6e7755eba1b76cb8e",
- "manifest_sha256": "98cd88c3dc9966db1b865455dd9119906059057499ce144aded2727ee74a4e3a",
+ "release_asset": "robowiki-data-v2026.12.8.tar.gz",
+ "sha256": "4479f579004b72a44590e16638a13e1f492b812534843bdc00548527ce3513ae",
+ "manifest_sha256": "c24dd2b9cfc642f751ee651914e9a6facfd33c79cabe06073be5823c757bfe64",
  "counts": {
-  "parts": 417,
+  "parts": 427,
   "robots": 42,
   "software": 22,
-  "ids": 978,
-  "semantics_version": "1.1.0",
-  "assets": 712,
+  "ids": 988,
+  "semantics_version": "1.2.0",
+  "assets": 722,
   "materials": 32,
   "processes": 9
  }
