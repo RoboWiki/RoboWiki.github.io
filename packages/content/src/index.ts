@@ -142,11 +142,11 @@ export const LAYERS: Layer[] = [
     tagline: '构型、传动与材料边界',
     desc: '从自由度与载荷倒推结构，先把传动链、材料与加工工艺的边界算清楚，再谈装配。',
     role: 'layer',
-    categories: ['structural', 'wheel', 'actuator', 'servo'],
+    categories: ['structural', 'wheel', 'actuator', 'motor_bldc', 'servo'],
     guides: ['mechanical-transmission-pdf', 'structural-design-logic-pdf', 'lightweight-design-pdf', 'machining-guide-pdf'],
     questions: ['需要多大扭矩与转速余量？', '传动方案与背隙能不能接受？', '材料与工艺的能力边界在哪？'],
     tone: 'text-layer-mech',
-    hint: '结构件、轮组、关节电机与舵机',
+    hint: '结构件、轮组、关节电机、无刷电机与舵机',
   },
   {
     id: 'hardware',
