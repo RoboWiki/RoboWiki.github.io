@@ -9,7 +9,7 @@
 
 | 时间 | 类型 | 分支 / 提交 | 修改内容 | 验证 |
 |---|---|---|---|---|
-| 23:05 | 数据 / 发布 | 数据仓 main tag `data-v2026.12.8`；站点 ccc（待 PR） | 发布数据快照 `data-v2026.12.8`（parts 427 / ids 988 / assets 722 / 语义 1.2.0）：对合并后的数据仓 main 打 tag 触发 data-release workflow 自动发 GitHub Release；站点 `data.lock.json` 从 `data-v2026.11.12.5` 切换到新版本（sha256 与 MANIFEST 计数取自 release 附件） | `fetch-data-release.sh` 下载并校验 tarball / MANIFEST sha256 与计数一致；`pipeline build` + Astro 生产构建 771 页通过；产物核对：`catalog.html` 出现「无刷电机」芯片、learn 页出现「中南大学EK战队」来源与两篇 EK 资源页（`ek-mech-training-2025-pdf` / `swerve-module-design-pdf`）、10 个无刷电机部件页均生成 |
+| 23:05 | 数据 / 发布 | 站点 ccc `056226f`；数据仓 main tag `data-v2026.12.8`（待 PR 合入） | 发布数据快照 `data-v2026.12.8`（parts 427 / ids 988 / assets 722 / 语义 1.2.0）：对合并后的数据仓 main 打 tag 触发 data-release workflow 自动发 GitHub Release；站点 `data.lock.json` 从 `data-v2026.11.12.5` 切换到新版本（sha256 与 MANIFEST 计数取自 release 附件） | `fetch-data-release.sh` 下载并校验 tarball / MANIFEST sha256 与计数一致；`pipeline build` + Astro 生产构建 771 页通过；产物核对：`catalog.html` 出现「无刷电机」芯片、learn 页出现「中南大学EK战队」来源与两篇 EK 资源页（`ek-mech-training-2025-pdf` / `swerve-module-design-pdf`）、10 个无刷电机部件页均生成 |
 | 22:36 | 功能 / 数据 | 站点 ccc `a30b4dc`；数据仓 ccc_dt `95e70b2` / `7a01d1b`（两仓 main 均受分支保护，待 PR 合入） | 新增「无刷电机」品类（好盈 / MAD / 朗宇 / T-Motor 共 10 型号）：taxonomy 排在关节电机与舵机之间，schema / 语义字典补 KV、电芯、拉力、力效等 17 键，ID 注册表补 10 个 ID，产品详情统计项与四层页接入新品类；教程库新增来源「中南大学EK战队」，收录《EK 战队 25 赛季机械组培训计划》与《5065-2006 低成本大功率舵轮设计报告》两篇 PDF（封面 + 本站托管） | 数据仓 validate 通过（125 个既有警告）、id_registry 988 个 ID 齐全、pytest 全过；站点 pipeline build + Astro 生产构建 771 页通过（Node 24）；用 data.lock 锁定的旧数据模拟 CI 构建 754 页通过；浏览器核验无刷电机芯片位于关节电机与舵机之间、10/10 官方图加载、EK 来源筛选恰好 2 篇、两详情页与 PDF 直链均 200 |
 
 ## 2026-11-20
