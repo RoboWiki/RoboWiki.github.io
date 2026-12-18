@@ -1,0 +1,4 @@
+top ['categories', 'count', 'featured', 'groups', 'meta', 'parts']
+meta ['generated_at', 'record_count', 'schema_version', 'source_commit']
+parts 427
+union ['armature', 'bits', 'builds', 'can', 'category', 'depthRange', 'featured', 'fps', 'gear', 'id', 'iface', 'image', 'len', 'mass', 'mcu', 'model', 'notes', 'npuTops', 'od', 'odrHz', 'offer', 'offers', 'price', 'ramGb', 'rangeM', 'rating', 'rpm', 'slug', 'soc', 'specs', 'subtype', 'subtypeLabel', 'tauPeak', 'tauRated', 'vendor']

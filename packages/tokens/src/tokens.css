@@ -1,13 +1,22 @@
 /* RoboWiki design tokens. Primitive -> semantic; apps may override brand hue only. */
 /* 同时挂到 page：微信小程序 WXSS 不保证 :root 生效，page 是稳定根选择器。 */
-/* 默认主题为浅色青碧暖纸（降亮度、降眩光）；深色与 iOS 由 [data-theme] 覆盖。 */
+/* 默认主题为浅色工程冷灰（白底 + 冷灰分屏 + 高对比黑字）；深色由 [data-theme="dark"] / .dark 覆盖。 */
+/* 原版暖纸主题以独立主题留存：warm（浅）/ warm-dark（深）。 */
 :root,
 page {
-  --rw-radius-xs: 4px;
-  --rw-radius-sm: 8px;
-  --rw-radius-md: 12px;
-  --rw-radius-lg: 16px;
-  --rw-radius-full: 999px;
+  /* 1. 字体体系：Outfit 用于标题、型号与数字；参数与代码走等宽。 */
+  --rw-font-display: "Outfit", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --rw-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  --rw-font-mono: "JetBrains Mono", SFMono-Regular, Consolas, "Liberation Mono",
+    Menlo, monospace;
+
+  /* 2. 圆角收紧：标签统一 2/4/6px 工程圆角，药丸收方为 4px；圆形头像/状态点仍用 rounded-full。 */
+  --rw-radius-xs: 2px;
+  --rw-radius-sm: 4px;
+  --rw-radius-md: 6px;
+  --rw-radius-lg: 8px;
+  --rw-radius-full: 4px;
 
   --rw-space-1: 4px;
   --rw-space-2: 8px;
@@ -41,7 +50,103 @@ page {
   --rw-dur-base: 180ms;
   --rw-dur-slow: 240ms;
 
-  /* ── 语义色：浅色（青碧暖纸，默认） ─────────────────────────────── */
+  /* 3. Light 主题：纯白 + 冷灰分屏 + 高对比黑字 */
+  --rw-bg: #f5f7fa;
+  --rw-surface: #ffffff;
+  --rw-surface-2: #f9fafc;
+  --rw-surface-3: #eef1f5;
+  --rw-border: #e5e6eb;
+  --rw-border-strong: #c9cdd4;
+
+  --rw-ink: #1d2129;
+  --rw-ink-2: #4e5969;
+  --rw-ink-3: #86909c;
+  --rw-ink-inverse: #ffffff;
+  --rw-muted: var(--rw-ink-3);
+
+  /* 4. 品牌主色（方案 A：工程蓝为主，橙红仅作优惠价/告警等视觉锚点） */
+  --rw-primary: #005aff;
+  --rw-primary-hover: #0046cc;
+  --rw-primary-soft: #edf3ff;
+  --rw-primary-foreground: #ffffff;
+  --rw-accent: #ff5125;
+  --rw-accent-soft: #fff2ee;
+
+  /* 5. 低饱和工程语义色 */
+  --rw-success: #00a870;
+  --rw-success-soft: #e8f8f2;
+  --rw-warning: #d97706;
+  --rw-warning-soft: #fef6e7;
+  --rw-danger: #d93025;
+  --rw-danger-soft: #fdeeed;
+
+  /* 6. 分层骨架色统一走中性冷灰，不再用五彩标签 */
+  --rw-layer-mech: #4e5969;
+  --rw-layer-hw: #4e5969;
+  --rw-layer-emb: #4e5969;
+  --rw-layer-elec: #4e5969; /* 兼容旧名：电气与嵌入式已拆成硬件 / 嵌入式 */
+  --rw-layer-algo: #4e5969;
+  --rw-layer-sys: #1d2129;
+
+  /* 7. 取消背景网格线，阴影改为中性冷灰 */
+  --rw-grid-line: transparent;
+  --rw-shadow-xs: 0 1px 2px rgba(29, 33, 41, 0.04);
+  --rw-shadow-sm: 0 2px 8px rgba(29, 33, 41, 0.06);
+  --rw-shadow-md: 0 6px 20px rgba(29, 33, 41, 0.08);
+  --rw-shadow-lg: 0 12px 32px rgba(29, 33, 41, 0.12);
+
+  color-scheme: light;
+}
+
+/* ── 语义色：深色（深碳灰工程暗色） ─────────────────────────── */
+[data-theme="dark"],
+.dark,
+page.dark {
+  --rw-bg: #0f1217;
+  --rw-surface: #161b22;
+  --rw-surface-2: #1c222b;
+  --rw-surface-3: #242c37;
+  --rw-border: #2b3340;
+  --rw-border-strong: #3d4757;
+
+  --rw-ink: #f0f3f7;
+  --rw-ink-2: #b4bcc8;
+  --rw-ink-3: #7d8796;
+  --rw-ink-inverse: #0f1217;
+  --rw-muted: var(--rw-ink-3);
+
+  --rw-primary: #3b82f6;
+  --rw-primary-hover: #60a5fa;
+  --rw-primary-soft: rgba(59, 130, 246, 0.14);
+  --rw-primary-foreground: #ffffff;
+  --rw-accent: #ff6a45;
+  --rw-accent-soft: rgba(255, 106, 69, 0.14);
+
+  --rw-success: #22c55e;
+  --rw-success-soft: rgba(34, 197, 94, 0.14);
+  --rw-warning: #f59e0b;
+  --rw-warning-soft: rgba(245, 158, 11, 0.14);
+  --rw-danger: #f87171;
+  --rw-danger-soft: rgba(248, 113, 113, 0.14);
+
+  --rw-layer-mech: #9aa4b2;
+  --rw-layer-hw: #9aa4b2;
+  --rw-layer-emb: #9aa4b2;
+  --rw-layer-elec: #9aa4b2; /* 兼容旧名 */
+  --rw-layer-algo: #9aa4b2;
+  --rw-layer-sys: #e5e9f0;
+
+  --rw-grid-line: transparent;
+  --rw-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --rw-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --rw-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --rw-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
+}
+
+/* ── 语义色：暖纸浅色（原版主题留存） ─────────────────────── */
+[data-theme="warm"] {
   --rw-primary: #0e7a6d;
   --rw-primary-hover: #0b6257;
   --rw-primary-soft: #e2f0ec;
@@ -65,15 +170,11 @@ page {
   --rw-ink-2: #414f47;
   --rw-ink-3: #5f6a59;
   --rw-ink-inverse: #ffffff;
-  --rw-grid-line: rgb(14 122 109 / 0.03);
 
-  --rw-muted: var(--rw-ink-3);
-
-  /* 分层骨架色：机械 / 硬件 / 嵌入式 / 算法 / 系统集成 */
   --rw-layer-mech: #7c3aed;
   --rw-layer-hw: #0e7490;
   --rw-layer-emb: #0f766e;
-  --rw-layer-elec: #0e7490; /* 兼容旧名：电气与嵌入式已拆成硬件 / 嵌入式 */
+  --rw-layer-elec: #0e7490;
   --rw-layer-algo: #b45309;
   --rw-layer-sys: #1d4ed8;
 
@@ -82,18 +183,11 @@ page {
   --rw-shadow-md: 0 8px 24px -12px rgb(40 48 32 / 0.18);
   --rw-shadow-lg: 0 24px 48px -24px rgb(40 48 32 / 0.28);
 
-  --rw-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei",
-    "Noto Sans SC", "Source Han Sans SC", ui-sans-serif, system-ui, sans-serif;
-  --rw-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
   color-scheme: light;
 }
 
-/* ── 语义色：深色（薄荷暖炭） ─────────────────────────────────── */
-[data-theme="dark"],
-.dark,
-page.dark {
+/* ── 语义色：暖纸深色（原版主题留存；脚本同时挂 .dark） ───── */
+.dark[data-theme="warm-dark"] {
   --rw-primary: #45d6b8;
   --rw-primary-hover: #6ce2c9;
   --rw-primary-soft: #14322b;
@@ -117,12 +211,11 @@ page.dark {
   --rw-ink-2: #c3bda9;
   --rw-ink-3: #948e7c;
   --rw-ink-inverse: #14120d;
-  --rw-grid-line: rgb(69 214 184 / 0.03);
 
   --rw-layer-mech: #a78bfa;
   --rw-layer-hw: #22d3ee;
   --rw-layer-emb: #2dd4bf;
-  --rw-layer-elec: #22d3ee; /* 兼容旧名 */
+  --rw-layer-elec: #22d3ee;
   --rw-layer-algo: #fbbf24;
   --rw-layer-sys: #8cbbff;
 
@@ -132,152 +225,4 @@ page.dark {
   --rw-shadow-lg: 0 24px 48px -24px rgb(0 0 0 / 0.7);
 
   color-scheme: dark;
-}
-
-
-
-/* ── 语义色：iOS 浅色 ───────────────────────────────────────── */
-[data-theme="ios"] {
-  --rw-primary: #0066cc;
-  --rw-primary-hover: #0055b3;
-  --rw-primary-soft: #e8f1ff;
-  --rw-primary-foreground: #ffffff;
-
-  --rw-success: #248a3d;
-  --rw-success-soft: #e8f7ec;
-  --rw-warning: #b25000;
-  --rw-warning-soft: #fff3e6;
-  --rw-danger: #d70015;
-  --rw-danger-soft: #ffecec;
-
-  --rw-bg: #f2f2f7;
-  --rw-surface: #ffffff;
-  --rw-surface-2: #f7f7fa;
-  --rw-surface-3: #ececf1;
-  --rw-border: #d1d1d6;
-  --rw-border-strong: #b8b8bf;
-
-  --rw-ink: #1c1c1e;
-  --rw-ink-2: #3c3c43;
-  --rw-ink-3: #636366;
-  --rw-ink-inverse: #ffffff;
-
-  --rw-layer-mech: #af52de;
-  --rw-layer-hw: #32ade6;
-  --rw-layer-emb: #30b0c7;
-  --rw-layer-elec: #32ade6;
-  --rw-layer-algo: #ff9500;
-  --rw-layer-sys: #007aff;
-
-  --rw-radius-xs: 6px;
-  --rw-radius-sm: 10px;
-  --rw-radius-md: 12px;
-  --rw-radius-lg: 16px;
-
-  --rw-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-
-  --rw-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.05);
-  --rw-shadow-sm: 0 1px 3px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.04);
-  --rw-shadow-md: 0 8px 24px -12px rgb(0 0 0 / 0.16);
-  --rw-shadow-lg: 0 24px 48px -24px rgb(0 0 0 / 0.24);
-
-  color-scheme: light;
-}
-
-/* ── 语义色：iOS 深色（脚本同时挂 .dark） ───────────────────── */
-.dark[data-theme="ios-dark"] {
-  --rw-primary: #0a84ff;
-  --rw-primary-hover: #409cff;
-  --rw-primary-soft: #0b2542;
-  --rw-primary-foreground: #06101f;
-
-  --rw-success: #30d158;
-  --rw-success-soft: #0b2a16;
-  --rw-warning: #ff9f0a;
-  --rw-warning-soft: #2b1d05;
-  --rw-danger: #ff453a;
-  --rw-danger-soft: #2d0b0b;
-
-  --rw-bg: #000000;
-  --rw-surface: #1c1c1e;
-  --rw-surface-2: #2c2c2e;
-  --rw-surface-3: #3a3a3c;
-  --rw-border: #38383a;
-  --rw-border-strong: #545458;
-
-  --rw-ink: #ffffff;
-  --rw-ink-2: #ebebf5;
-  --rw-ink-3: #a1a1aa;
-  --rw-ink-inverse: #000000;
-
-  --rw-layer-mech: #bf5af2;
-  --rw-layer-hw: #64d2ff;
-  --rw-layer-emb: #40cbe0;
-  --rw-layer-elec: #64d2ff;
-  --rw-layer-algo: #ffd60a;
-  --rw-layer-sys: #0a84ff;
-
-  --rw-radius-xs: 6px;
-  --rw-radius-sm: 10px;
-  --rw-radius-md: 12px;
-  --rw-radius-lg: 16px;
-
-  --rw-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-
-  --rw-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
-  --rw-shadow-sm: 0 1px 3px rgb(0 0 0 / 0.5);
-  --rw-shadow-md: 0 8px 24px -12px rgb(0 0 0 / 0.6);
-  --rw-shadow-lg: 0 24px 48px -24px rgb(0 0 0 / 0.7);
-
-  color-scheme: dark;
-}
-
-/* ── 浅色 / 深色：青碧暖纸 · 大字号易读（网页专属模式，与 iOS 同口径） ── */
-/* 小程序只切 .dark，不会落到这些 data-theme；浅/深共用字体、字号、圆角。 */
-[data-theme="light"],
-[data-theme="dark"] {
-  --rw-font-sans: "Trebuchet MS", "Microsoft YaHei", "PingFang SC",
-    "Hiragino Sans GB", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
-  --rw-font-mono: "Cascadia Code", "Cascadia Mono", Consolas, "JetBrains Mono",
-    ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  --rw-radius-xs: 6px;
-  --rw-radius-sm: 10px;
-  --rw-radius-md: 14px;
-  --rw-radius-lg: 18px;
-
-  /* 抬字号：组件/body 读 --rw-text-*（px），Tailwind 工具类读 --text-*（rem）。
-     不动 root font-size，避免移动 rem 断点扰乱响应式布局。 */
-  --rw-text-xs: 13px;
-  --rw-text-sm: 15px;
-  --rw-text-base: 17px;
-  --rw-text-md: 17px;
-  --rw-text-lg: 19px;
-  --rw-text-xl: 22px;
-  --rw-text-2xl: 26px;
-  --rw-text-3xl: 32px;
-  --rw-text-4xl: 40px;
-
-  --text-xs: 0.8125rem;
-  --text-sm: 0.9375rem;
-  --text-base: 1.0625rem;
-  --text-lg: 1.1875rem;
-  --text-xl: 1.375rem;
-  --text-2xl: 1.625rem;
-  --text-3xl: 2rem;
-  --text-4xl: 2.5rem;
-  --text-xs--line-height: 1.125rem;
-  --text-sm--line-height: 1.375rem;
-  --text-base--line-height: 1.625rem;
-  --text-lg--line-height: 1.75rem;
-  --text-xl--line-height: 1.875rem;
-  --text-2xl--line-height: 2.125rem;
-  --text-3xl--line-height: 2.375rem;
-  --text-4xl--line-height: 2.75rem;
-
-  --rw-leading-tight: 1.4;
-  --rw-leading-base: 1.7;
-  --rw-leading-relaxed: 1.85;
 }
