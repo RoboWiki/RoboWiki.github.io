@@ -1,10 +1,37 @@
 @import "tailwindcss";
 @import "@robowiki/tokens/tokens.css";
 
+/* 自托管 Outfit（OFL，latin 子集），仅标题/型号/数字用 500/600/700。 */
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/outfit-latin-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/outfit-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/outfit-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* 深色由 <html class="dark"> 决定；默认浅色，由布局里的内联脚本落定。 */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  --font-display: var(--rw-font-display);
   --font-sans: var(--rw-font-sans);
   --font-mono: var(--rw-font-mono);
 
@@ -24,6 +51,8 @@
   --color-brand-hover: var(--rw-primary-hover);
   --color-brand-soft: var(--rw-primary-soft);
   --color-brand-fg: var(--rw-primary-foreground);
+  --color-accent: var(--rw-accent);
+  --color-accent-soft: var(--rw-accent-soft);
 
   --color-success: var(--rw-success);
   --color-success-soft: var(--rw-success-soft);
@@ -78,8 +107,8 @@ body {
   --tw-prose-quote-borders: var(--rw-border-strong);
   --tw-prose-captions: var(--rw-ink-3);
   --tw-prose-code: var(--rw-ink);
-  --tw-prose-pre-code: #e2e8f0;
-  --tw-prose-pre-bg: #0b1220;
+  --tw-prose-pre-code: var(--rw-ink);
+  --tw-prose-pre-bg: var(--rw-surface-2);
   --tw-prose-th-borders: var(--rw-border);
   --tw-prose-td-borders: var(--rw-border);
   max-width: 44rem;
@@ -95,6 +124,15 @@ body {
 }
 .theme-menu [data-theme-option][aria-pressed="true"] [data-theme-check] {
   display: inline;
+}
+
+/* 标题与型号：几何无衬线（Outfit）+ 收紧字距。 */
+h1,
+h2,
+h3 {
+  font-family: var(--rw-font-display);
+  letter-spacing: -0.02em;
+  font-weight: 600;
 }
 
 ::selection {
@@ -138,22 +176,19 @@ body {
 
 /* 组件层：放进 @layer components，让 utility（bg-surface-2 之类）能覆盖默认值。 */
 @layer components {
-/* 页面通用卡片：统一边框、圆角、悬停抬升。 */
+/* 页面通用卡片：统一边框、圆角；hover 仅边框高亮 + 轻阴影，不做位移。 */
 .card {
   background: var(--rw-surface);
   border: 1px solid var(--rw-border);
   border-radius: var(--rw-radius-md);
+  box-shadow: none;
   transition:
     border-color var(--rw-dur-base) ease,
-    box-shadow var(--rw-dur-base) ease,
-    transform var(--rw-dur-base) ease;
+    box-shadow var(--rw-dur-base) ease;
 }
 .card-hover:hover {
-  border-color: var(--rw-border-strong);
-  box-shadow: var(--rw-shadow-md);
-}
-a.card-hover:hover {
-  transform: translateY(-1px);
+  border-color: var(--rw-primary);
+  box-shadow: var(--rw-shadow-sm);
 }
 
 /* 来源等级徽标：A/B/C 的颜色语义固定，跨页面复用。 */
@@ -253,7 +288,7 @@ a.card-hover:hover {
   position: absolute;
   top: 50%;
   height: 4px;
-  border-radius: 999px;
+  border-radius: var(--rw-radius-xs);
   transform: translateY(-50%);
 }
 .rw-rangetrack {
@@ -291,7 +326,7 @@ a.card-hover:hover {
   pointer-events: auto;
   width: 16px;
   height: 16px;
-  border-radius: 999px;
+  border-radius: 50%;
   border: 2px solid var(--rw-primary);
   background: var(--rw-surface);
   box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
@@ -303,7 +338,7 @@ a.card-hover:hover {
   pointer-events: auto;
   width: 16px;
   height: 16px;
-  border-radius: 999px;
+  border-radius: 50%;
   border: 2px solid var(--rw-primary);
   background: var(--rw-surface);
   box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
@@ -428,8 +463,8 @@ main :where(dd) {
   font-family: var(--rw-font-mono);
 }
 .prose pre {
-  background: #0b1220;
-  color: #e2e8f0;
+  background: var(--rw-surface-2);
+  color: var(--rw-ink);
   border-radius: var(--rw-radius-md);
   padding: 1rem;
   overflow-x: auto;
@@ -475,7 +510,7 @@ main :where(dd) {
   background: var(--rw-surface) !important;
   color: var(--rw-ink) !important;
   border: 1px solid var(--rw-border) !important;
-  border-radius: 10px !important;
+  border-radius: var(--rw-radius-md) !important;
   box-shadow: var(--rw-shadow-md) !important;
 }
 .driver-popover-title {
@@ -514,7 +549,7 @@ main :where(dd) {
 .theme-dot {
   width: 7px;
   height: 7px;
-  border-radius: 999px;
+  border-radius: 50%;
   background: var(--rw-primary);
   border: 1.5px solid var(--rw-surface);
 }
@@ -528,26 +563,6 @@ main :where(dd) {
   width: 16px;
   height: 16px;
   flex: 0 0 auto;
-  border-radius: 999px;
+  border-radius: 50%;
   border: 1px solid var(--rw-border);
-}
-
-/* ── 浅色 / 深色外观：3% 坐标纸底纹 + 放宽标题字距（不影响 iOS） ── */
-/* body 的 background 简写会把 image 重置为 none，这里用更高 specificity 叠回网格；
-   卡片仍是不透明 surface，网格只露在页边与卡片间隙，不干扰正文阅读。 */
-[data-theme="light"] body {
-  background-image:
-    linear-gradient(var(--rw-grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rw-grid-line) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-.dark[data-theme="dark"] body {
-  background-image:
-    linear-gradient(var(--rw-grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rw-grid-line) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-[data-theme="light"] :is(h1, h2, h3),
-[data-theme="dark"] :is(h1, h2, h3) {
-  letter-spacing: normal;
 }

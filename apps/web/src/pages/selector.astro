@@ -28,14 +28,11 @@ const counts = models.reduce((acc, m) => {
     <div class="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <div class="flex flex-wrap items-center gap-2">
-          <h1 class="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">先定构型，再定功能，最后才是零件。</h1>
+          <h1 class="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">机器人 BOM 选型台</h1>
           <span class="rounded-full border border-line bg-surface-2 px-2 py-0.5 text-xs font-medium text-ink-3">试验版</span>
         </div>
         <p class="mt-2 max-w-3xl text-sm leading-6 text-ink-3">
-          {models.length} 个经 URDF 校验的参考机型 → 每个角色先给虚拟件需求，参考选项附评价、自己挑 →
-          电池/总线/分线板随执行器联动，可导入导出、可分享、可下 MJCF。
-          结构件、紧固件和 3D 打印件不在范围内。
-          选型台目前是试验版：推导用于起步，最终 BOM 以部件库参数为准。
+          基于 {models.length} 个经 URDF 校验的参考机型，按构型与功能推导各子系统需求并匹配可选部件；电池、总线与分线板随执行器联动，支持导入导出、分享与 MJCF 导出（不含结构件、紧固件及 3D 打印件）。当前为试验版，推导结果仅作初始方案参考，最终 BOM 请以部件库参数为准。
         </p>
         <div class="mt-3 flex flex-wrap items-center gap-3 text-xs text-ink-3">
           <span>四足 {counts.quadruped ?? 0}</span>

@@ -1,0 +1,109 @@
+﻿phase,action,path,file_type,size_bytes,sha256,notes
+P0,modify,packages/tokens/src/tokens.css,css,8740,6857bd782d41f5aa44c04c77e9126ffc2a36cbfc15c681989a0560283f8c8690,主题令牌总源：浅/深色语义色、圆角 4/6/8/12、阴影、Outfit/Inter/JetBrains Mono 字体栈、--rw-grid-line: transparent、单色 layer 令牌；删除 ios/ios-dark 与 light/dark 末段覆盖块
+P0,modify,apps/web/src/styles/global.css,css,14508,f11e6b49069671766a0769788e60c3e2930ac9e89c2bee5ac5cc2476a64a3d1e,@theme 映射核对；删除 body 网格背景两段（L538-549）；硬编码 #0b1220/#e2e8f0（L81-82、L431-432）改语义令牌；.chip/.tier/range/theme-menu 999px 圆角改令牌；driver popover 10px 硬编码；卡片 hover 去 translateY
+P0,modify,apps/web/src/layouts/Base.astro,astro,19459,b2a4de84f9064969d6a0798ec8be6882e43cebcef6cb8c187cbd7889b1f16de5,"反 FOUC 脚本 modes 收敛为 ['light','dark']，保留 legacy warm/test/system/contrast→light、ios-dark/test-dark→dark；顶栏 4 选项下拉→单图标按钮（L228-254）；themeOptions 色块（L33-38）；head 字体 link/preload；L144 看板娘改为条件加载；页脚看板娘开关（L337 附近）"
+P0,modify,apps/web/src/layouts/Prose.astro,astro,4354,9bbd4d70e6324b48a9d4e63babc83241d2da11d55e11d30290a60a308cb1d8d9,L99-100 pre 块硬编码 #0b1220/#e2e8f0 改语义令牌
+P0,modify,apps/web/src/components/pets/SitePet.astro,astro,11030,65bd5239b9feb844fefdf5ad739a7568bee37d8f3fc7165de0847a734dd498c7,默认不挂载看板娘：仅 localStorage['rw-pet']==='on' 才 loadPet；L256-266 默认展示逻辑改为默认收起；保留资源与 mount 逻辑
+P0,modify,apps/web/src/components/ui/badge.tsx,tsx,1061,f2acc18d3ac3f7cb4a9dfbf15deeb55e617ae0dcf73304bc251a8145e04b896c,L6 rounded-full → 令牌圆角（12px 标签 2/4px 规则）
+P0,modify,apps/web/src/components/parts/GroupPage.astro,astro,4691,46a90631f3e67d94bd4a6ff79ef622fb1ca576d7ee67807572c6cdb18d46d680,L43 group-hover:-translate-y-0.5、L46 group-hover:scale-[1.03] 去动效；胶囊圆角
+P0,modify,apps/web/public/sw.js,js,1693,c896d290a9ed2f19cf6ddf9611cb4a19614ec6660ec6cc667fdf9c9aeae90568,缓存名 robowiki-v2 bump（样式/字体/hashed 资源变更后旧缓存失效）
+P0,new,apps/web/public/fonts/outfit-latin-500.woff2,font/woff2,,,自托管 Outfit 500（型号/强调）；OFL 许可
+P0,new,apps/web/public/fonts/outfit-latin-600.woff2,font/woff2,,,自托管 Outfit 600（标题/型号）；OFL 许可
+P0,new,apps/web/public/fonts/outfit-latin-700.woff2,font/woff2,,,自托管 Outfit 700（H1）；OFL 许可
+P1/P2,modify,apps/web/src/pages/index.astro,astro,20178,6b8a4d5db6a5431a371f3a3f33aabee0c89641e4ac485263f984fa1af5eea8ea,P1 文案：L84-90 标题/定位、L36-41 steps、L43-60 FAQ、L143 '4 层 + 1 大脑'、L194 null 复读、L201/232/249/269/330/343/360-363；P2 版式：4 块白灰交替、删 从哪进去/怎么用本站/能力分层卡、速览 3-4 参数、去装饰序号
+P1/P2,modify,apps/web/src/pages/catalog.astro,astro,3990,1cb7c8c2ede199a0ad937d3f889ce428feb7542e96069d97ef6a79ce46964e80,P1：L64 h1 按任务找件，不按广告找件；L66 null 复读；P2：头部压缩、工具栏整合
+P1,modify,apps/web/src/pages/selector.astro,astro,3430,661a503e5bed9e2a659b0d0253e845c3ef2c6bbd39df3902c495cea0d4a2aab4,L31 h1 先定构型，再定功能…→ 选型台（试验版）；L34-39 简介；保留试验版 badge 语义
+P1,modify,apps/web/src/pages/builds.astro,astro,19124,60312c5b69f37808b58dcedf9cc661c0fee920a2e0130bf696c72fabfb289c4e,L94 kicker 方案库 / Builds；L95-97 h1；L98-102 简介去 不用…代替证据；L111 生态文案；(P2: L92 blur 装饰移除)
+P1,modify,apps/web/src/pages/equipment.astro,astro,3016,9b2aaf6d0c6163deef560ff92d554f21d091c093b5adbd0d001c20da46774b9f,L35 h1；L37-39 简介 null 复读；保留五族十六类事实
+P1,modify,apps/web/src/pages/materials.astro,astro,11256,9559606ab55ec789364b8b5bf7cf590b9163e16ff9cde1d7249d93f3fec068cf,L76 kicker 材质库 / Materials；L78 h1；L81 简介
+P1,modify,apps/web/src/pages/suppliers.astro,astro,22258,4d5eb1270dd9ff7ed682736d27f1fb8f2c204d2f3fba147033bbd9b9066b05b6,L111 kicker；L113 h1；L115-119 简介；保留公开原话+红黑榜；L196-198 提示保留/微调
+P1,modify,apps/web/src/pages/tools.astro,astro,11800,56e5acfe6bed2604a0b8716e826d9cab1e51b8597a4553c80bfa7f26902d826d,L53 kicker 工具链 / Toolchain；L55 h1 先选许可证，再选框架。；L58 简介
+P1,modify,apps/web/src/pages/open.astro,astro,7769,08265e56fa13375ea849fd36564f2d61d03575f4ce6de5f11780644335f20bbf,L54 kicker；L57 h1 正文 不是…而是…；L82 才可能真的复现
+P1,modify,apps/web/src/pages/method.astro,astro,15560,e0171c850a2d3a70a4590bd87dfa84c8168136a2ebb5729720de1a2c2cb98044,L10/23 步骤文案；L49 h1 先说怎么判，再谈推荐。；L201 不是…而是…；L205；编号 01-04/06 保留（方法步序）
+P1/P3,modify,apps/web/src/pages/semantics.astro,astro,18546,46c50866f9b2a12bc9ed1a5baa38b1137f87b67b873f796994ea5a975d007271,L23 步骤；L49 h1；L53/298 /api/v1/semantics → /api/v1/semantics.json（P3）；编号步序保留
+P1,modify,apps/web/src/pages/paths/electrical-14d.astro,astro,9470,bba3856f281a56ccdcb81a10c62a2fe25fb910cd1d3837770398923a52d2e629,L136 h1；L138 不按…按…；D1-D14 序号为真实顺序，保留
+P1,modify,apps/web/src/content/competitions/hardware.md,md,2537,d21079270fd535e3539a0d9287199d3afd453644abdbf448e6898d50866bf7e9,L7-8 简介；L47 比十页通用建议有用；保留故障档案模板与投稿入口
+P1,modify,apps/web/src/components/parts/PartDetail.astro,astro,31308,8985e3514cb582daab4b44cb03435e8c30775780f9e96c7dbc2c3d95f4646ac2,去重：toSpecRows 对 specs.params 拆分时跳过与顶层字段重复的中文键；过滤 coupon/tags/营销标签；参数 3 分组；删除 L500-510 数据口径卡改页头右侧 口径说明 ↗；L343 优惠注记精简；L417 'N 项为 null' 保留事实计数
+P1/P2,modify,packages/content/src/index.ts,ts,20344,79c00024a11e8f9415bc68eb44b5bd883c8969da44c8ce9bc58a60bec24ae85c,WEB_NAV L14-64 描述（L39/53 等）；POSITIONING L108-112；LAYERS L136-210 去装饰 index '01'-'04'/'★'（P2）；SPEC_LABELS L349 coupon / L475 tags 不再上表
+P1,modify,apps/web/src/pages/404.astro,astro,7130,448fffd7f5d5c9a1c0a57946bc5de68a7d973009cc08c60023be4aa45ca3ca5a,L123 页脚文案复读；L80 网格 inline 样式去 mask #000（P0 可同步）
+P1,modify,apps/web/src/pages/contributors.astro,astro,5393,294325f7b5ef074dd138e5e5257fd7985253626f9ebd3730e6033df194fab985,L34 h1 这些数不是天上掉下来的。；L36 简介
+P1,modify,apps/web/src/pages/competitions.astro,astro,9227,fa97d0e4786502950b843b641d3b138f41d48d6ba350a78322c8d4cccc513217,L74 h1；L89/116/153 装饰序号 01/02/03（P2 去装饰）
+P1,modify,apps/web/src/pages/compare.astro,astro,1726,d24d219c1a2a15d2bdf4403aaea6c3ae713550137a87f81cc6e5f4fa2deeb584,L28 kicker Compare；L31 简介 不是谁更好，而是口径不同
+P1,modify,apps/web/src/pages/submit.astro,astro,4110,375a28822cd66c061169340026c1b155f151e9799110892ff83f3c7acc7d7ec7,L44 h1 所有内容都走 GitHub Issue。保留事实，可微调；L45-48 简介
+P1/P3,modify,apps/web/src/pages/sources.astro,astro,12900,17ce1e86d3c0569a65a9be12cc1ca9a2b0f6abb6c620eb4b81729f97380cd49e,L62-63 kicker/h1；L230 /api/v1/semantics → /api/v1/semantics.json（P3）
+P1,modify,apps/web/src/components/SelectorConsole.tsx,tsx,36648,65a4de7c99d16da7b555aeae58263de7f86c3a0198d25f760dc3f803f29c1308,仅改文案 L669 先在…再按…；BOM/MJCF 导出导入、分享 hash、对比逻辑不动
+P1,modify,apps/web/src/components/CompareTable.tsx,tsx,13006,908628accf86f9e0d61176f4473c0f82c823b5c9f2667dfcd61581265089daae,仅改文案 L319-321 先看…再下结论；?ids= 加载与差异高亮逻辑不动
+P1,modify,apps/web/src/lib/selector.ts,ts,65177,fe1c60d7841ccc983b3c2bab8012a97624ca352e016b4562eeb8faf764345625,仅改建议文案 L403 先定执行器再往下选；推导/BOM 结构不动
+P1,modify,apps/web/src/lib/site-tips.ts,ts,5686,8432cb243ae479e040a0a3f82304221df35ab22c152cea33a8721ff8c8516dcc,看板娘 tips / reactions 文案（默认不挂载后低优先级，逐条人工复核）
+P1,modify,apps/web/src/pages/learn/_GuideLanding.astro,astro,15346,f587027cc4161f26202bfa90cfceb6e23cae7bacd69a623f5a5c689b04bea2e6,L73 kicker 教程库 / Library 去双语；L74-77 h1/p 复核
+P1,review,apps/web/src/content/learn/index.md,md,16949,606f0eab157cf3610b3d1dbd5b7ffe9657cd0c785964d37146315402f63210f2,L15-16 教程库落地页文案；属教程正文，需人工确认后决定是否改（不在核心 14 页强制范围）
+P1,review,apps/web/src/content/learn/lightweight-design.md,md,1438,b9d62ab8a69d3eb0464437a932740bc05540c05e5024123599cc7cefa0504ded,L3 description 含 先砍结构、再减材料 来自课件原名，建议保留不改
+P1,modify,apps/web/src/pages/en/index.astro,astro,1215,78201c76b7675b6567cb93f743641f865ef740975c96573afc140d17984eee2d,L17 bg-white/rounded-xl 硬编码浅色类 → bg-surface/令牌圆角
+P1,modify,apps/web/src/pages/en/catalog.astro,astro,752,a97de3becda691d93d960200f715a1cb89bb3e160fb4163c1b9b304a4977c030,L11 hover:bg-slate-700 → hover:bg-brand-hover
+P1,modify,apps/web/src/pages/en/suppliers.astro,astro,995,0133d0858002500281dd54636d80f4bd1479f96d6c8eb4f807efa3dd2aa30bad,L16 hover:bg-slate-700 → hover:bg-brand-hover
+P1,modify,apps/web/src/pages/en/contributors.astro,astro,713,fbac6c13b86211a6fe37642f887dc3395802d6131f2d9e9e401c363e614aab0e,L11 hover:bg-slate-700 → hover:bg-brand-hover
+P1/P3,modify,apps/web/src/pages/en/semantics.astro,astro,1115,8393967465211a2fa35385819d5e70e49e0eaad683bc249db021e6c399432818,英文措辞复核；API 链接核对
+P1/P3,modify,apps/web/src/pages/en/sources.astro,astro,1712,8ddbdf5fafa46f816636c82ddfaa32c3150d3034c1628cfecfc846d5a313ec22,API 链接核对
+P1,modify,apps/web/src/pages/en/learn/index.astro,astro,678,0d9dd2911de0f607b3a2da29a4647391adb3bc72029bc4ecad67486edabdfb50,双语 kicker / 硬编码类核对
+P2,modify,apps/web/src/components/CatalogExplorer.tsx,tsx,46210,1dbf7f8c8b6a67326750be779c6a457016f60fb13175464e102ba4f969a4d36e,新增紧凑表格视图切换（保留卡片视图）；卡片参数最多 4 项；单行工具栏；保留 q/cat/vendor/subtype/ranges/sort/picked 状态与 compare tray、加载更多
+P2,modify,apps/web/src/lib/partFacts.ts,ts,15649,42a1ae37a2f301e5b691d607b4024b4a2880352b2ed31a96da85b80d4ceeea70,速览字段裁剪为 3-4 项（按品类），不删字段定义；保持 partFacts(p) 契约
+P2,new,apps/web/src/components/PartTable.tsx,tsx,,,（可选）紧凑表格视图组件；若内联进 CatalogExplorer 则不需要
+P3,modify,pipeline/build_site.py,py,139389,a8cb94c268e4c0a542ddce5a41415cc23664b51a6a0eef42da5e9d60cf42273c,llms.txt 统计统一（n_parts + n_equip，共 len(rows) 条目）；L881-905/1023 文案；hardware 导出与 llms-hardware.txt 入口
+P3,modify,pipeline/web_export.py,py,3613,3fab72c9671a1c550dd2e3df42cb81785575aaed0f97941458b1308365dd37ce,把 semantics.json 复制到 apps/web/public/api/v1/semantics.json 与 src/data；复制 api/v1/hardware/*.json 到 src/data；同步 llms-hardware.txt
+P3,modify,pipeline/__main__.py,py,2246,a67eff4abe4cf173f923f3d2bd81fafb8ea4cb47c47ad1076e196ffa65a4f20d,若新增 export_hardware 步骤：STEPS.build/all 追加
+P3,new,pipeline/export_hardware.py,py,,,"从 .data/data/catalog/{chip,connector,open_hw,...} 产出 /api/v1/hardware/index.json 与分品类数值 JSON（mcu/dcdc/ldo/mosfet/transceiver/sense_protect/connector/circuits/rules）+ /llms-hardware.txt"
+P3,new,apps/web/src/pages/circuits/index.astro,astro,,,标准电路模块列表页（/circuits/），主题与全站一致，无新增动画/框架
+P3,new,apps/web/src/pages/circuits/[slug].astro,astro,,,电路模块详情页：5 段式模板（适用边界/核心器件与外围计算/推荐 BOM 表/关键网络连接约束/PCB Layout 检查项）
+P3,new,apps/web/src/content/circuits/README.md,md,,,电路模块 schema 与写作规范（对应 hardware/rules.json）
+P3,modify,apps/web/src/content.config.ts,ts,978,006b69dfcb62607b0be34b9eb8c65de7640bf22c45cb1c078430d1afdcac9017,注册 circuits 集合（glob base ./src/content/circuits），schema 含电路字段
+P3,new,apps/web/public/api/v1/semantics.json,json,,,构建产物（由 web_export 生成，不入库）：修复 /api/v1/semantics.json 404
+P3,new,apps/web/public/api/v1/hardware/index.json,json,,,构建产物（由 export_hardware 生成，不入库）：硬件索引与计数
+P3,new,apps/web/public/llms-hardware.txt,txt,,,构建产物（由 export_hardware 生成，不入库）：LLM 硬件文本索引
+P3,modify,.gitignore,file,2396,3465556f27d333e0d79a7b6f3681c3fa59f2013ce951b35dfa3309149235ee9d,忽略 apps/web/public/api/ 与 apps/web/public/llms-hardware.txt（生成物按仓库惯例不入库）
+P3,external,../RoboWiki/data/catalog/chip/*.json,json,,,外部数据仓（D:/ROBOSelect/RoboWiki）：24 条芯片缺 lcsc_part/jlc_library（MAX3051/MP5048/TPS54560/INA240 等）；coupon/tags 营销字段清洗；需发 data-v* 后 bump data.lock.json
+PROTECT,protect,apps/web/src/lib/catalog.ts,ts,2966,516c275c717763cfa1087df4f5281486a2df49da21ea842c625d962c5d53ed75,catalog.json 读取契约与 CatalogPart 类型；P3 只允许追加可选字段
+PROTECT,protect,apps/web/src/lib/utils.ts,ts,1835,bfb5564225762944bcedafea5a41f46a537e2c1c126b3a65d60cfb7ace1bd2f6,withBase/formatPrice/bestOfferPrice/effectivePrice/partHref 公共函数
+PROTECT,protect,apps/web/src/lib/mjcf.ts,ts,9380,6b248cdbd813c2902acd178c84cc042c6fae3c366c57227fc04d42cc23bd42b3,MJCF 派生逻辑
+PROTECT,protect,apps/web/src/lib/intro.ts,ts,2267,9f1cdf66478cfd191695f12897e675471afd74e86b2b2430ac12a93f0b727dd1,PartDetail 简介分段
+PROTECT,protect,apps/web/src/components/parts/RangeFilter.tsx,tsx,4025,9617e0fffc55a94be35bfe63f6747cabb89c77ef2f2f25721988826cbdb853a3,参数范围滑块交互
+PROTECT,protect,apps/web/src/components/RatingSummary.tsx,tsx,8582,274689b8693b2487f8c5775f2ba405b6c02f2aa84fc3bd862453b0be4af23fda,评分/实测展示
+PROTECT,protect,apps/web/src/components/EquipmentExplorer.tsx,tsx,12424,4a09dbc6c55e4ff4401257046edc08f2f13c3c3e7c6814c22483a72aa23b5146,设备库筛选/对比交互
+PROTECT,protect,apps/web/src/pages/parts/[category]/[slug].astro,astro,1182,ba57ae71b8f2da83319133d5531d7a71e1019870a4333094559561399f63cd2c,动态路由：品类分组页 + 部件详情页
+PROTECT,protect,apps/web/src/pages/search-index.json.ts,ts,5468,1f5cde29e4ecca5bd076908c4f5d2f5707b5296e7bb9670c47c164d45a5782cc,全站搜索索引生成
+PROTECT,protect,apps/web/src/pages/start.astro,astro,591,629818606b85c2b463940120a1c3b24b4a1fc221c2c345703c5b812d8840d9cd,旧入口跳转页
+PROTECT,protect,apps/web/src/pages/robots.astro,astro,851,3b40a44f2a8860462e53879aa33483564c012c253af603621b8f5c075f650b75,旧入口跳转页
+PROTECT,protect,apps/web/src/pages/software.astro,astro,826,84a5ad7fa50d95c54a5536b828bfdda62e2d4700394af999b7c3410694819fc9,旧入口跳转页
+PROTECT,protect,apps/web/src/pages/layers/index.astro,astro,885,1a500c9cd9f58bf30878f3cee110bd9ab4ada15af1271b5a499d99a72b09a8bd,旧入口跳转页
+PROTECT,protect,apps/web/src/pages/layers/[layer].astro,astro,919,2b214a18779fc71d4e28265fb4cca420d69a5fba55b8d155c7f67f99ae567472,旧入口跳转页
+PROTECT,protect,apps/web/src/pages/builds/[slug].astro,astro,24302,c3fad78dbfbfffc21c157cf2722a0be41a17d8fea0f5ff321d83c94af948e23c,方案详情页模板
+PROTECT,protect,apps/web/src/pages/competitions/[...slug].astro,astro,5794,ed7b3337c051a8fb4d8027a3b44bd182cc01ee37a0fca8ce9e4c7f8a4e13bd58,竞赛资料详情页模板
+PROTECT,protect,apps/web/src/pages/learn/[slug].astro,astro,4622,632ac25f834d7a147bae63d1ae6b0f9ea1c5ffcd481e952d535b28d6780594e5,教程资源详情页模板
+PROTECT,protect,apps/web/src/pages/learn/resource/[slug].astro,astro,8988,9524b4c0f2aaccaba04d1acfaecf2dbebcf2f8c98300a5f856c0a93ecd229239,教程资源路由
+PROTECT,protect,apps/web/src/pages/materials/[slug].astro,astro,16546,b11d6eca1754c142c250f6fab06c7be399974c0884b731bbec08c5b9b5fee8e3,材料详情页模板
+PROTECT,protect,apps/web/src/content/notice/notice.md,md,6958,796ebda53709cd2ba5b01c3a321b0056871afc64f7f87ae77eba7776a76e56f3,免责声明与许可（文案禁区例外）
+PROTECT,protect,apps/web/src/pages/notice.astro,astro,537,c124d3d9ab7d76283e7bf517d99f41772e353f95379acfc83dab022faad09597,免责声明页壳
+PROTECT,protect,apps/web/astro.config.mjs,mjs,2409,4045dd0227a7111d1116a8c3f316d3173c240e49771408294cb20fbcbd2c1582,Astro 路由/format:file/trailingSlash/sitemap 配置
+PROTECT,protect,apps/web/package.json,json,1011,071c28a1d25b0d325ac01007e0f31a60c684fb43d4dee2532edc032935b3d76f,前端依赖清单（严禁引入新框架/UI 库）
+PROTECT,protect,package.json,json,259,7169097c85d036cf57c6f2bc6506517196193fcb5b43f71b4d0f54803e68ede1,monorepo 脚本
+PROTECT,protect,pnpm-lock.yaml,yaml,174911,61e26d61b6abb082a0ddc7f2933f75014f28c633ee8a23a16077924c73cd11ae,锁文件
+PROTECT,protect,data.lock.json,json,514,b53f457a4a9f4658c62e6fcb13b4d78335b102cfff43bff01e8a978867569303,数据版本锁（当前 main 为 data-v2026.11.12.5，待确认与本地 .data v2026.12.8 的差异）
+PROTECT,protect,.github/workflows/pages.yml,yml,3933,13e67efdb438bca1763198e6c2ef13b941a27226d5d31ec1fa4e250e4924a8e3,部署工作流
+PROTECT,protect,.github/workflows/pr-gate.yml,yml,2339,14a81c9c35a762afc4b486152d89baf90379c26bcb45300030532d47b5257139,PR 门禁工作流
+PROTECT,protect,pipeline/validate.py,py,37429,13398bca03d6c9fe186258537074f728abf24508009b5fa20d42eb3006320598,数据闸门
+PROTECT,protect,pipeline/load.py,py,5213,2bab785d675aef0e3637fb7d746233ae7a87b57546d05d4faf38f339a3dbc323,数据加载
+PROTECT,protect,pipeline/paths.py,py,994,a563747a475ed203c1e3d7c2e251442a38eae61189eb95ddffc769f2c5f1cc11,路径常量
+PROTECT,protect,pipeline/build_share.py,py,10642,a3bd0d00c05b51640d4a6936d69cf6635c33a0ad5b1041335e87dae22ad56824,分享卡生成
+PROTECT,protect,pipeline/build_materials.py,py,14970,c8f4fb2f230d0fd4f1f60518e770be9078f9b727a2bcadfecd54eca879149c7a,材质构建
+PROTECT,protect,pipeline/build_robots.py,py,10596,b7b71ea0074d71469578bf65f2aac81600272a45ab5b9ee621eef5e3fb0b77bd,整机构建
+PROTECT,protect,pipeline/build_software.py,py,3068,fb6ccfd6cf3ea58e028dae87593110d439db7b40559abd29e22076b081b99065,软件构建
+PROTECT,protect,pipeline/contrib_page.py,py,6477,0b1e9076d19dae146c274e1078e0b35fdc0ffd181eae5cc94560cd526c265367,贡献者页构建
+PROTECT,protect,apps/web/public/vendor/ds-pet/mount.js,js,1520,d258e02b8ac327fef30c47f83eba037af33e8f892f5a93941eb98bb38f95eb38,看板娘挂载脚本（只改条件加载，不删不改素材）
+PROTECT,protect,apps/web/public/vendor/ds-pet/web/jingjing-pet.js,js,20910,dbd96d4fb0a34fcb52bf5aa44bf50c498f21c1af8f5842ceb30d16430d1108e7,看板娘运行脚本
+PROTECT,protect,apps/web/public/vendor/ds-pet/shared/motion.js,js,2222,cbf5843ed01007d115f240f3f7d02d9266663c5713b671e8abbb8199e5a55dfd,看板娘动效
+PROTECT,protect,apps/web/public/vendor/ds-pet/codex/jingjing-spritesheet.webp,image/webp,609816,e67807a571d78beb9af49984f7a49be3c34947a6028a76ee04f26e677e29bdb1,看板娘立绘（不得重绘）
+PROTECT,protect,apps/web/public/vendor/ds-pet/codex/jingjing-spritesheet.png,image/png,2995449,9ddd3bcaad42ee348f9afce7ed12a39c14541b40cfdbf654c2880017e70be6ee,看板娘立绘（不得重绘）
+PROTECT,protect,apps/web/public/vendor/ds-pet/LICENSE,file,1086,90fe5f3ad5432ecf7eee864953598b55dee7ac351c25428f185c3631f9b72725,看板娘素材许可
+PROTECT,protect,apps/web/public/vendor/ds-pet/NOTICE.md,md,558,3ada3dd77ec373c33cfbbcf045cc97a99ce4cbf62eacdfd479ed14230897b1a8,看板娘素材说明
+PROTECT,protect,apps/web/public/manifest.webmanifest,webmanifest,515,f3fcc9d20fa8bbe32dba8a88ca888246bb71943dcdda9a8785c334b83592e7e7,PWA manifest
+PROTECT,protect,apps/web/public/robots.txt,txt,342,f319d451bc533d9db2cf46e239d27101601dd98a4bd09c49579cbed596c10aca,robots.txt
+PROTECT,protect,packages/content/src/ratingTags.ts,ts,5189,9d71a26dd6267e9859b9964b8c3e10c82654fc9ef4c9b90d053e8841d963a102,评分标签

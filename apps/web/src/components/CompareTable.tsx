@@ -16,7 +16,7 @@ type Part = {
 type Catalog = { parts: Part[] }
 
 const MAX = 4
-/** 对比优先展示的字段：先比决策相关的，再补其余。 */
+/** 对比优先展示的字段：决策相关字段在前，其余字段在后。 */
 const PRIORITY = [
   'tau_peak_Nm',
   'tau_rated_Nm',
@@ -316,9 +316,8 @@ export default function CompareTable({ labels = {} }: { labels?: Labels }) {
       )}
 
       <p className="text-xs leading-5 text-ink-3">
-        高亮行表示这一列的值不一致。口径不同的数字（例如峰值与额定混比）不能直接比较，先看
-        <a href={`${import.meta.env.BASE_URL}semantics.html`} className="mx-1 text-brand hover:underline">参数口径</a>
-        再下结论。
+        高亮行表示该行取值不一致。峰值与额定等口径不同的数值不可直接比较，定义见
+        <a href={`${import.meta.env.BASE_URL}semantics.html`} className="mx-1 text-brand hover:underline">参数口径</a>。
       </p>
     </div>
   )

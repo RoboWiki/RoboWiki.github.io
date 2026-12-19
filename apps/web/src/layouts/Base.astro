@@ -31,10 +31,10 @@ const imageMeta = imageSize(String(image || '').trim() || '/og-default.png', BAS
 // 一级入口：学习 / 方案 / 部件 / 采购 / 设备。
 const nav = WEB_NAV
 const themeOptions = [
-  { key: 'light', label: '浅色', swatch: '#0e7a6d' },
-  { key: 'dark', label: '深色', swatch: '#45d6b8' },
-  { key: 'ios', label: 'iOS 浅色', swatch: '#f2f2f7' },
-  { key: 'ios-dark', label: 'iOS 深色', swatch: '#000000' },
+  { key: 'light', label: '浅色', swatch: '#005aff' },
+  { key: 'dark', label: '深色', swatch: '#3b82f6' },
+  { key: 'warm', label: '暖纸浅色', swatch: '#0e7a6d' },
+  { key: 'warm-dark', label: '暖纸深色', swatch: '#45d6b8' },
 ]
 
 const isCurrent = (item: (typeof WEB_NAV)[number]) => {
@@ -115,25 +115,27 @@ const footerGroups = [
     <meta name="twitter:image" content={shareImage} />
     <meta name="twitter:image:alt" content={title} />
     <title>{title}</title>
+    <link rel="preload" href={withBase('/fonts/outfit-latin-600.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={withBase('/fonts/outfit-latin-700.woff2')} as="font" type="font/woff2" crossorigin />
     <script is:inline>
-      // 主题在首帧前落定：浅色 / 深色 / iOS 浅色 / iOS 深色。
+      // 主题在首帧前落定：浅色 / 深色 / 暖纸浅色 / 暖纸深色。
       (() => {
         const root = document.documentElement
         const KEY = 'rw-theme'
-        const modes = ['light', 'dark', 'ios', 'ios-dark']
+        const modes = ['light', 'dark', 'warm', 'warm-dark']
         let mode = 'light'
         try { mode = localStorage.getItem(KEY) || 'light' } catch {}
-        // 旧版暖纸 / test / 跟随系统 / 高对比统一回落到浅色；旧 test 深色回落到深色。
-        if (mode === 'warm' || mode === 'test' || mode === 'system' || mode === 'contrast') mode = 'light'
-        if (mode === 'test-dark') mode = 'dark'
+        // 旧版 iOS / test / 跟随系统 / 高对比统一回落到浅色；旧 iOS 深色 / test 深色回落到深色。
+        if (mode === 'ios' || mode === 'test' || mode === 'system' || mode === 'contrast') mode = 'light'
+        if (mode === 'ios-dark' || mode === 'test-dark') mode = 'dark'
         if (!modes.includes(mode)) mode = 'light'
         const apply = (m, persist) => {
           const theme = modes.includes(m) ? m : 'light'
           root.dataset.theme = theme
           root.dataset.themeMode = theme
           // 保留 .dark：组件里的 dark: 工具类依赖它。
-          root.classList.toggle('dark', theme === 'dark' || theme === 'ios-dark')
-          root.style.colorScheme = theme === 'dark' || theme === 'ios-dark' ? 'dark' : 'light'
+          root.classList.toggle('dark', theme === 'dark' || theme === 'warm-dark')
+          root.style.colorScheme = theme === 'dark' || theme === 'warm-dark' ? 'dark' : 'light'
           if (persist) { try { localStorage.setItem(KEY, theme) } catch {} }
           document.dispatchEvent(new CustomEvent('rw:themechange', { detail: { mode: theme, theme } }))
         }
@@ -334,7 +336,7 @@ const footerGroups = [
               <span class="text-sm font-bold text-ink">RoboWiki</span>
             </div>
             <p class="mt-3 max-w-xs text-xs leading-6 text-ink-3">
-              机器人工程知识库：教程、方案、采购、设备与部件库在同一站。评分与实测由 GitHub Issue 收集，不卖零件、不收佣金。
+              机器人工程知识库：教程、方案、采购、设备与部件库在同一站。评分与实测由 GitHub Issue 收集。
             </p>
           </div>
           {footerGroups.map(group => (

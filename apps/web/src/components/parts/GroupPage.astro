@@ -39,11 +39,11 @@ const description = `${categoryLabel(category)} · ${group.label}，共 ${groupP
   <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" role="list">
     {groupParts.map(p => (
       <li>
-        <a href={partHref(p)} class="group flex h-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2">
-          <div class="card card-hover flex h-full w-full flex-col overflow-hidden transition duration-200 group-hover:-translate-y-0.5">
+        <a href={partHref(p)} class="group flex h-full rounded-[var(--rw-radius-md)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2">
+          <div class="card card-hover flex h-full w-full flex-col overflow-hidden">
             <div class="relative flex h-32 shrink-0 items-center justify-center border-b border-line bg-surface-2">
               {p.image
-                ? <img src={imageUrl(p)} alt={`${p.vendor} ${p.model}`} loading="lazy" class="h-full w-full object-contain p-4 transition-transform duration-300 group-hover:scale-[1.03]" />
+                ? <img src={imageUrl(p)} alt={`${p.vendor} ${p.model}`} loading="lazy" class="h-full w-full object-contain p-4" />
                 : <span class="px-4 text-center text-xs text-ink-3">暂无产品图</span>}
             </div>
             <div class="flex flex-1 flex-col gap-2 p-4">

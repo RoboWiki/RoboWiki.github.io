@@ -51,10 +51,10 @@ const fullRepro = buildRows.filter(r => r.repos.length > 0 && r.urdf > 0).length
   </nav>
 
   <header class="max-w-3xl">
-    <p class="text-xs font-semibold tracking-[0.14em] text-brand uppercase">Open Source Index</p>
+    <p class="text-xs font-semibold tracking-[0.14em] text-brand uppercase">资源索引</p>
     <h1 class="mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-[32px]">开源索引</h1>
     <p class="mt-3 text-sm leading-7 text-ink-2">
-      开源不是一类产品，而是「这条数据可被验证、这个设计可被复用」的证据。这里把三类对象里带仓库的挑出来，标注许可与可复现程度。
+      汇总站内附带开源仓库的机型、部件与工具，标注许可证、仓库数量与 URDF 完备情况，便于评估设计的可验证性与可复现程度。
     </p>
     <dl class="mt-5 grid max-w-lg grid-cols-3 gap-px overflow-hidden rounded-md border border-line bg-line">
       <div class="bg-surface px-3 py-2.5">
@@ -79,7 +79,7 @@ const fullRepro = buildRows.filter(r => r.repos.length > 0 && r.urdf > 0).length
     <div class="flex items-end justify-between gap-3">
       <div>
         <h2 class="text-sm font-semibold text-ink">开源机型</h2>
-        <p class="mt-1 text-xs text-ink-3">仓库 + URDF 齐全的，才可能真的复现。</p>
+        <p class="mt-1 text-xs text-ink-3">同时具备开源仓库与 URDF 模型，更利于完整仿真与复现。</p>
       </div>
       <a href={withBase('/builds.html')} class="text-xs font-medium text-brand hover:underline">方案库 →</a>
     </div>
@@ -108,7 +108,7 @@ const fullRepro = buildRows.filter(r => r.repos.length > 0 && r.urdf > 0).length
 
   <section class="mt-8">
     <h2 class="text-sm font-semibold text-ink">开源部件</h2>
-    <p class="mt-1 text-xs text-ink-3">有固件或硬件设计的部件，通常比只有厂商页面的更可验证。</p>
+    <p class="mt-1 text-xs text-ink-3">公开固件或硬件设计资料的部件，便于二次开发与参数交叉核验。</p>
     <div class="mt-3 overflow-hidden rounded-lg border border-line bg-surface">
       <ul class="divide-y divide-line">
         {partRows.map(({ part, license, repos }) => (
@@ -151,6 +151,6 @@ const fullRepro = buildRows.filter(r => r.repos.length > 0 && r.urdf > 0).length
   </section>
 
   <p class="mt-8 text-xs leading-6 text-ink-3">
-    判断一个项目能不能复现，看四样东西：仓库、许可、BOM（或结构件）、固件/装配说明。缺任何一样，都只能算“可参考”，不算“可复现”。
+    评估项目可复现性建议核对四项要素：源码仓库、开源许可、BOM（或结构文件）以及固件/装配说明；若存在缺失，通常仅适合作参考设计。
   </p>
 </Base>
