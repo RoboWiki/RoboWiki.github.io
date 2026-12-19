@@ -398,9 +398,9 @@ function actuatorRole(
   fields.push({ label: '构型平均需求', value: requirement !== null ? `≥${fmt(requirement)} N·m（min–max 中值）` : '按关节表' })
   fields.push({ label: '总线', value: 'CAN/CANFD 优先，RS-485/串口按型号' }, { label: '电压', value: '随型号（12/24/48V 常见）' })
   const advice = [
-    '按参考机型 min–max 中值筛选；达标后先按价格，再看减速比、扭矩密度与扭矩/价格。',
+    '按参考机型 min–max 中值筛选；达标后按价格、减速比、扭矩密度与扭矩/价格排序。',
     '峰值/堵转扭矩是瞬时值，持续运行按额定扭矩与散热复核；减速模组注意背隙与效率。',
-    '执行器总线决定下位机/桥接与电池电压档，先定执行器再往下选。',
+    '执行器总线决定下位机/桥接与电池电压档，选型建议从执行器开始。',
     ...extraAdvice,
   ]
   if (requirement !== null && !options.some(o => o.evals.some(e => (e.label === '峰值扭矩' || e.label === '堵转扭矩') && e.verdict === 'ok'))) {

@@ -36,13 +36,13 @@ const PAGES: Page[] = [
     tips: [
       { text: '先看资料和评价，别急着下单。', href: '/catalog.html', label: '去部件库' },
       { text: '数都有出处；null 是没公布。', href: '/method.html', label: '看方法' },
-      { text: '均分不算数，看具体差评。', href: 'https://github.com/RoboWiki/RoboWiki/issues', label: '去 GitHub' },
+      { text: '除了均分，建议点开看具体工况评价。', href: 'https://github.com/RoboWiki/RoboWiki/issues', label: '去 GitHub' },
     ],
   },
   {
     test: /^\/catalog/,
     tips: [
-      { text: '先筛品类，再看来源和核对日期。' },
+      { text: '可以按品类筛选，详情页有来源与核对日期。' },
       { text: '对比最多 4 个，差异会标出来。', href: '/compare.html', label: '去对比' },
       { text: '价格和参数都可能过期；点进详情看核对时间。' },
     ],
@@ -73,7 +73,7 @@ const PAGES: Page[] = [
   {
     test: /^\/selector/,
     tips: [
-      { text: '先定构型，再谈功能。' },
+      { text: '选定参考构型后，按子系统需求逐项匹配即可。' },
       { text: '试验版；最后回部件库核参数。', href: '/catalog.html', label: '去部件库' },
     ],
     guides: [
@@ -84,7 +84,7 @@ const PAGES: Page[] = [
   {
     test: /^\/(builds|robots)/,
     tips: [
-      { text: '先看 BOM，再看生态。' },
+      { text: '卡片上标有 BOM、机械与硬件资料的完整度。' },
       { text: '没 BOM 就只能参考。' },
     ],
     guides: [

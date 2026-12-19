@@ -666,7 +666,7 @@ export default function SelectorConsole({ parts, models }: Props) {
           </div>
           {result.harness.length === 0 ? (
             <p className="px-3 py-3 text-xs leading-5 text-ink-3">
-              先在「执行器」角色选一个真实型号，再按它的额定/峰值电流生成线束计算；虚拟件阶段不猜电流。
+              在「执行器」角色选择真实型号后，按额定/峰值电流生成线束计算；虚拟件不估算电流。
             </p>
           ) : (
             <>

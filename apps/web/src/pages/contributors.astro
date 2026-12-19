@@ -31,9 +31,9 @@ const totalContributions = contributors.reduce((sum, item) => sum + (item.contri
 
   <header class="mb-6">
     <p class="text-xs font-semibold uppercase tracking-wider text-brand">贡献者</p>
-    <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-ink">这些数不是天上掉下来的。</h1>
+    <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-ink">参与数据核对与实测的人</h1>
     <p class="mt-2 max-w-2xl text-sm leading-6 text-ink-3">
-      每一条参数背后都有人对着厂商手册逐页核过，每一个「—」都是有人确认过「确实没公布」。名字留在这里，是因为数据出错时得有人能被找到。
+      参数由贡献者对照厂商手册逐条核对并记录核对日期；「—」表示厂商未公布。贡献者按参与记录列出。
     </p>
     <p class="mt-2 text-xs text-ink-3">
       数据快照：{contributorsData.updated_at} · {contributors.length} 位贡献者 · 累计计入 {totalContributions.toLocaleString('zh-CN')} 次
