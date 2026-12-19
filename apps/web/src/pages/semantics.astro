@@ -17,10 +17,10 @@ type Field = {
 const fields = Object.entries(semantics.field_semantics as Record<string, Field>)
 const protocols = protocolData.protocols
 const steps = [
-  { n: 1, title: '先看来源', body: '所有参数按厂商手册或官方数据表订正；公开网页只作补充。来源决定这个数能不能直接拿去做热设计。' },
-  { n: 2, title: '再看口径字段', body: 'tau_basis 是 peak 还是 rated、inertia_basis 是 rotor 还是 output。这两个字段读错，后面全错。' },
-  { n: 3, title: '缺的要当缺的', body: '— 是「没公布」，不是「不支持」，也不是 0。不要用同类件填补，也不要假设额定 = 峰值 / 2。' },
-  { n: 4, title: '最后才比派生量', body: '扭矩密度、峰值/额定比、反射惯量占比是结果不是原因：帮你发现异常，不帮你选型。' },
+  { n: 1, title: '核对来源', body: '所有参数按厂商手册或官方数据表订正；公开网页只作补充。来源决定这个数能不能直接拿去做热设计。' },
+  { n: 2, title: '确认口径字段', body: '先确认 tau_basis（peak / rated）与 inertia_basis（rotor / output），口径混淆会导致后续计算整体失真。' },
+  { n: 3, title: '缺失值按未知处理', body: '— 是「没公布」，不是「不支持」，也不是 0。不要用同类件填补，也不要假设额定 = 峰值 / 2。' },
+  { n: 4, title: '最后看派生指标', body: '扭矩密度、峰值/额定比、反射惯量占比属于派生指标，用于排查数据异常，不宜直接作为选型依据。' },
 ]
 const unitOf = (f: Field) => (f.enum ? f.enum.join(' / ') : f.unit || '—')
 const toc = [
@@ -46,10 +46,10 @@ const toc = [
 
     <header class="max-w-3xl">
       <p class="text-xs font-semibold tracking-[0.14em] text-brand uppercase">参数口径</p>
-      <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">同一个数，在不同厂商嘴里不是同一件事。</h1>
+      <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">参数口径说明</h1>
       <p class="mt-3 text-sm leading-7 text-ink-2">
         「峰值扭矩 40 N·m」可能指瞬时 1 秒、也可能指持续堵转；「质量 0.362 kg」可能含线缆、也可能只是定转子。
-        本页把字段定义、缺口含义与复核阈值写清楚；机器可读版本见
+        统一定义各物理量字段的测量端、工况条件与换算规则，并说明缺失值与复核阈值。机器可读版本见
         <a href={withBase('/api/v1/semantics')} class="mono text-sm font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand">/api/v1/semantics</a>。
       </p>
 

@@ -15,7 +15,7 @@ export const WEB_NAV: WebNavItem[] = [
   {
     key: 'home',
     label: '首页',
-    desc: '本站定位、使用说明与入口',
+    desc: '站点定位与核心入口',
     href: '/',
     match: ['/'],
   },
@@ -36,28 +36,28 @@ export const WEB_NAV: WebNavItem[] = [
   {
     key: 'catalog',
     label: '部件库',
-    desc: '参数带来源，缺失写 null',
+    desc: '按品类、品牌与参数区间筛选部件',
     href: '/catalog.html',
     match: ['/catalog', '/parts', '/materials'],
   },
   {
     key: 'builds',
     label: '方案库',
-    desc: '可复现方案，含 BOM 与步骤',
+    desc: '开源与半开源整机方案',
     href: '/builds.html',
     match: ['/builds', '/robots', '/competitions'],
   },
   {
     key: 'suppliers',
     label: '采购库',
-    desc: '按加工品类找店，先看有没有坑',
+    desc: '按加工品类与采购目的筛选渠道',
     href: '/suppliers.html',
     match: ['/suppliers'],
   },
   {
     key: 'equipment',
     label: '设备库',
-    desc: '做机器人的工具与仪器',
+    desc: '制作与调试设备',
     href: '/equipment.html',
     match: ['/equipment'],
   },
@@ -107,7 +107,7 @@ export const SECTION_TITLES = {
 
 export const POSITIONING = {
   short: '机器人工程知识库',
-  full: '教程、方案、采购、设备与部件库在同一站；部件页保留参数、价格、来源和 GitHub Issue 收集的实测评价。',
+  full: '收录机器人部件参数、开源整机方案、加工采购渠道与常用工具仪器，所有参数附厂商来源，支持按规格筛选、对比与 BOM 试配。',
   tagline: '教程、方案、采购、设备与部件库在同一站。',
 } as const
 
@@ -140,7 +140,7 @@ export const LAYERS: Layer[] = [
     name: '机械',
     en: 'Mechanical',
     tagline: '构型、传动与材料边界',
-    desc: '从自由度与载荷倒推结构，先把传动链、材料与加工工艺的边界算清楚，再谈装配。',
+    desc: '从自由度与载荷倒推结构，算清传动链、材料与加工工艺的边界再谈装配。',
     role: 'layer',
     categories: ['structural', 'wheel', 'actuator', 'motor_bldc', 'servo'],
     guides: ['mechanical-transmission-pdf', 'structural-design-logic-pdf', 'lightweight-design-pdf', 'machining-guide-pdf'],

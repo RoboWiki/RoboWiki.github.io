@@ -34,16 +34,16 @@ const stats = [
 ]
 
 const steps = [
-  { k: '查参数', v: '进部件库核对参数、来源与实测评价', href: '/catalog.html' },
-  { k: '看方案', v: '对着整机与 BOM 确认怎么组合、能不能复现', href: '/builds.html' },
-  { k: '试配', v: '用选型台按构型试配 BOM（试验版）', href: '/selector.html' },
-  { k: '买与记录', v: '找加工与元件渠道，把实测提交到 GitHub Issue', href: '/suppliers.html' },
+  { k: '查参数', v: '在部件库核对参数、来源与实测记录', href: '/catalog.html' },
+  { k: '看方案', v: '对照整机方案与 BOM 确认系统搭配与复现条件', href: '/builds.html' },
+  { k: '试配', v: '在选型台按构型推导初始 BOM（试验版）', href: '/selector.html' },
+  { k: '买与记录', v: '查找加工与采购渠道，并通过 GitHub Issue 提交实测', href: '/suppliers.html' },
 ]
 
 const faqs = [
   {
     q: '数据准不准？',
-    a: '每条参数都按厂商手册或官方数据表订正过，并保留来源与核对日期。读不到的值写 null，不猜、不用同类填补。',
+    a: '参数均对照厂商手册或官方数据表核对，并保留来源与核对日期；厂商未公布的字段记为 null，不做估算或同类填补。',
   },
   {
     q: '多久更新一次？',
@@ -55,7 +55,7 @@ const faqs = [
   },
   {
     q: '可以商用吗？',
-    a: '代码与整理成果按 AGPL-3.0 发布，允许商用；厂商手册与商品图版权归原方。本站自身不做售卖、不收佣金、不卖数据。',
+    a: '代码与整理成果按 AGPL-3.0 发布，允许商用；厂商手册与商品图版权归原方。',
   },
 ]
 ---
@@ -82,11 +82,11 @@ const faqs = [
         </div>
 
         <h1 class="mt-5 text-[32px] leading-[1.15] font-extrabold tracking-tight text-ink sm:text-[46px]">
-          机器人工程知识库（内测）
+          RoboWiki 机器人工程知识库（内测）
         </h1>
 
         <p class="mt-5 max-w-2xl text-base leading-7 text-ink-2 sm:text-base">
-          教程库看教程，选型台试配 BOM，部件库查参数、评分与实测；方案库看开源生态与 BOM，采购库找加工和商家，设备库找工具仪器；评分与实测统一走数据仓 GitHub Issue。
+          整合教程库、选型台、部件库、方案库、采购库与设备库：提供带来源核对的硬件参数、可复现整机 BOM、加工渠道与工具仪器检索；评分、实测与纠错统一通过 GitHub Issue 提交。
         </p>
 
         <div class="mt-7 flex flex-wrap items-center gap-3">
@@ -191,24 +191,24 @@ const faqs = [
       ))}
     </dl>
     <p class="border-t border-line px-4 py-2.5 text-xs text-ink-3">
-      所有条目均已按厂商资料订正；参数缺失一律写 <span class="mono">null</span>，不猜、不用同类填补。
+      条目参数均对照厂商资料核对，未公布字段记为 <span class="mono">null</span>；详见 <a href={withBase('/method.html')} class="text-brand hover:underline">方法与来源</a>。
     </p>
   </section>
 
   <section class="mt-12">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h2 class="text-xl font-bold tracking-tight text-ink">从哪进去</h2>
-        <p class="mt-1 text-sm text-ink-3">七个入口，按使用阶段排。</p>
+        <h2 class="text-xl font-bold tracking-tight text-ink">功能入口</h2>
+        <p class="mt-1 text-sm text-ink-3">按研发与采购阶段划分的七个模块。</p>
       </div>
     </div>
     <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {[
         { href: '/learn/index.html', title: '教程库', desc: '经典 PDF 与导读，按方向筛选', count: `${resourcesCount} 份资料`, eg: '例：传动机构简述' },
         { href: '/selector.html', title: '选型台', desc: '按构型与功能试配 BOM 与 MJCF（试验版）', count: '试验版', eg: '例：四足 12 DOF' },
-        { href: '/catalog.html', title: '部件库', desc: '参数带来源，缺失写 null', count: `${partCount} 个部件`, eg: '例：DM4310 参数' },
+        { href: '/catalog.html', title: '部件库', desc: '按品类与参数检索硬件，保留来源与核对日期', count: `${partCount} 个部件`, eg: '例：DM4310 参数' },
         { href: '/builds.html', title: '方案库', desc: '可复现方案，含 BOM 与步骤', count: `${robotsData.count} 套`, eg: '例：四足 5k 方案' },
-        { href: '/suppliers.html', title: '采购库', desc: '按加工品类找店，先看有没有坑', count: `${suppliersData.count} 家`, eg: '例：嘉立创打样' },
+        { href: '/suppliers.html', title: '采购库', desc: '按加工与采购品类筛选店铺及公开反馈记录', count: `${suppliersData.count} 家`, eg: '例：嘉立创打样' },
         { href: '/equipment.html', title: '设备库', desc: '做机器人的工具与仪器', count: `${equipmentCount} 台设备`, eg: '例：拓竹 A1、优利德 UT89X' },
         { href: 'https://github.com/RoboWiki/RoboWiki/issues', title: '参与方式', desc: '评分、实测、纠错与投稿统一走 GitHub Issue', count: 'GitHub', eg: '无需站内注册' },
       ].map(item => (
@@ -229,8 +229,8 @@ const faqs = [
 
   <section class="mt-12 grid gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
     <div class="card p-6">
-      <h2 class="text-lg font-bold tracking-tight text-ink">怎么用本站</h2>
-      <p class="mt-1.5 text-sm leading-6 text-ink-3">先在部件库核对参数与来源，再看方案、用选型台试配，最后找渠道并把实测提交到 GitHub Issue。</p>
+      <h2 class="text-lg font-bold tracking-tight text-ink">使用流程</h2>
+      <p class="mt-1.5 text-sm leading-6 text-ink-3">按查参数、看方案、试配 BOM、查渠道与提交实测的顺序完成选型闭环。</p>
       <ol class="mt-5 grid gap-2 sm:grid-cols-2">
         {steps.map((s, i) => (
           <li>
@@ -266,8 +266,8 @@ const faqs = [
   <section class="mt-12">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h2 class="text-xl font-bold tracking-tight text-ink">值得先看</h2>
-        <p class="mt-1 text-sm text-ink-3">来源清楚、参数完整、GitHub 评分与实测可追溯。</p>
+        <h2 class="text-xl font-bold tracking-tight text-ink">常用部件示例</h2>
+        <p class="mt-1 text-sm text-ink-3">来源明确、参数较完整且支持 GitHub 实测追溯的典型型号。</p>
       </div>
       <a href={withBase('/catalog.html')} class="text-sm font-medium text-brand hover:underline">全部部件 →</a>
     </div>
@@ -327,7 +327,7 @@ const faqs = [
   <section class="mt-12 grid gap-3 sm:grid-cols-3">
     <a href="https://github.com/RoboWiki/RoboWiki/issues" target="_blank" rel="noopener" class="card card-hover p-5">
       <div class="text-sm font-semibold text-ink">实测与评价</div>
-      <p class="mt-1.5 text-sm leading-6 text-ink-3">每个部件页下都有用过的人写的实测与评价；选型前先看具体差在哪，而不是只看均分。</p>
+      <p class="mt-1.5 text-sm leading-6 text-ink-3">部件详情页汇总真实装机用户的实测与评价，便于在选型前核对具体工况与局限。</p>
     </a>
     <a href={withBase('/submit.html')} class="card card-hover p-5">
       <div class="text-sm font-semibold text-ink">纠正与补全</div>
@@ -357,9 +357,9 @@ const faqs = [
   <section class="mt-12 overflow-hidden rounded-lg border border-line bg-surface">
     <div class="flex flex-col gap-5 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
       <div>
-        <h2 class="text-lg font-bold tracking-tight text-ink">你知道某个参数的真实值，或者踩过坑？</h2>
+        <h2 class="text-lg font-bold tracking-tight text-ink">补充参数或提交实测反馈</h2>
         <p class="mt-1.5 text-sm leading-6 text-ink-3">
-          一条纠正、一次实测、一个加工厂的报价，都会进入下一个 <span class="mono">data-v*</span> 版本。
+          参数纠错、装机实测与加工渠道反馈经审核后，会合入下一个 <span class="mono">data-v*</span> 数据版本。
         </p>
       </div>
       <div class="flex shrink-0 gap-2">
